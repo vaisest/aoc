@@ -1,6 +1,6 @@
 use itertools::Itertools;
 use regex::Regex;
-use z3::{Optimize, SatResult, ast::Int};
+// use z3::{Optimize, SatResult, ast::Int};
 
 // my input only has max 10 lights
 const LIGHT_LEN: usize = 10;
@@ -68,88 +68,89 @@ pub fn part1(input: String) -> String {
 }
 
 pub fn part2(input: String) -> String {
-    let joltage_re = Regex::new(r"\{(.*?)\}").unwrap();
-    let button_re = Regex::new(r"\((.*?)\)").unwrap();
-    let answers = input.lines().map(|line| {
-        let mut buttons = button_re
-            .captures_iter(line)
-            .map(|c| c.extract())
-            .map(|(_, [cap])| cap.split(",").map(|s| s.parse::<_>().unwrap()).collect())
-            .collect::<Vec<Vec<_>>>();
+    "z3 causes problems with builds".to_string()
+    // let joltage_re = Regex::new(r"\{(.*?)\}").unwrap();
+    // let button_re = Regex::new(r"\((.*?)\)").unwrap();
+    // let answers = input.lines().map(|line| {
+    //     let mut buttons = button_re
+    //         .captures_iter(line)
+    //         .map(|c| c.extract())
+    //         .map(|(_, [cap])| cap.split(",").map(|s| s.parse::<_>().unwrap()).collect())
+    //         .collect::<Vec<Vec<_>>>();
 
-        let (_, [joltage_str]) = joltage_re.captures(line).unwrap().extract();
-        let mut joltages = joltage_str
-            .split(",")
-            .map(|w| w.parse::<i64>().unwrap())
-            .collect_vec();
+    //     let (_, [joltage_str]) = joltage_re.captures(line).unwrap().extract();
+    //     let mut joltages = joltage_str
+    //         .split(",")
+    //         .map(|w| w.parse::<i64>().unwrap())
+    //         .collect_vec();
 
-        // z3 seems to break if a button isnt allowed to be pressed. It should
-        // work because the assertions are >= 0 and not > 0, but it doesnt so
-        // idk
-        while let Some((idx, _)) = joltages
-            .iter()
-            .enumerate()
-            .find(|(_, joltage)| **joltage == 0)
-        {
-            for button in buttons.iter_mut() {
-                button.retain(|dest_joltage| *dest_joltage != idx);
-                for dest_joltage in button.iter_mut() {
-                    if *dest_joltage >= idx {
-                        *dest_joltage -= 1;
-                    }
-                }
-            }
-            joltages.remove(idx);
-        }
+    //     // z3 seems to break if a button isnt allowed to be pressed. It should
+    //     // work because the assertions are >= 0 and not > 0, but it doesnt so
+    //     // idk
+    //     while let Some((idx, _)) = joltages
+    //         .iter()
+    //         .enumerate()
+    //         .find(|(_, joltage)| **joltage == 0)
+    //     {
+    //         for button in buttons.iter_mut() {
+    //             button.retain(|dest_joltage| *dest_joltage != idx);
+    //             for dest_joltage in button.iter_mut() {
+    //                 if *dest_joltage >= idx {
+    //                     *dest_joltage -= 1;
+    //                 }
+    //             }
+    //         }
+    //         joltages.remove(idx);
+    //     }
 
-        // our button press count integers
-        let presses = buttons
-            .iter()
-            .enumerate()
-            .map(|(i, _)| Int::new_const(format!("press{i}")))
-            .collect_vec();
+    //     // our button press count integers
+    //     let presses = buttons
+    //         .iter()
+    //         .enumerate()
+    //         .map(|(i, _)| Int::new_const(format!("press{i}")))
+    //         .collect_vec();
 
-        let optimize = Optimize::new();
+    //     let optimize = Optimize::new();
 
-        for press in presses.iter() {
-            optimize.assert(&press.ge(0))
-        }
+    //     for press in presses.iter() {
+    //         optimize.assert(&press.ge(0))
+    //     }
 
-        for (i, &joltage) in joltages.iter().filter(|v| **v > 0).enumerate() {
-            let sum = buttons
-                .iter()
-                .enumerate()
-                .fold(Int::from_i64(0), |acc, (idx, button)| {
-                    if button.contains(&(i)) {
-                        acc + &presses[idx]
-                    } else {
-                        acc
-                    }
-                });
-            optimize.assert(&sum.eq(joltage));
-        }
+    //     for (i, &joltage) in joltages.iter().filter(|v| **v > 0).enumerate() {
+    //         let sum = buttons
+    //             .iter()
+    //             .enumerate()
+    //             .fold(Int::from_i64(0), |acc, (idx, button)| {
+    //                 if button.contains(&(i)) {
+    //                     acc + &presses[idx]
+    //                 } else {
+    //                     acc
+    //                 }
+    //             });
+    //         optimize.assert(&sum.eq(joltage));
+    //     }
 
-        // magic
-        optimize.minimize(&Int::add(&presses));
+    //     // magic
+    //     optimize.minimize(&Int::add(&presses));
 
-        match optimize.check(&[]) {
-            SatResult::Sat => {
-                let model = optimize.get_model().unwrap();
-                presses
-                    .iter()
-                    .map(|press| model.eval(press, true).unwrap().as_i64().unwrap())
-                    .sum::<i64>()
-            }
-            SatResult::Unknown => {
-                panic!("optimisation failed for line {line} with unknown Sat")
-            }
-            SatResult::Unsat => {
-                panic!("optimisation failed for line {line} with unsatisfiable")
-            }
-        }
-    });
+    //     match optimize.check(&[]) {
+    //         SatResult::Sat => {
+    //             let model = optimize.get_model().unwrap();
+    //             presses
+    //                 .iter()
+    //                 .map(|press| model.eval(press, true).unwrap().as_i64().unwrap())
+    //                 .sum::<i64>()
+    //         }
+    //         SatResult::Unknown => {
+    //             panic!("optimisation failed for line {line} with unknown Sat")
+    //         }
+    //         SatResult::Unsat => {
+    //             panic!("optimisation failed for line {line} with unsatisfiable")
+    //         }
+    //     }
+    // });
 
-    answers.sum::<i64>().to_string()
+    // answers.sum::<i64>().to_string()
 }
 
 #[cfg(test)]
