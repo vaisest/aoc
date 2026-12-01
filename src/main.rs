@@ -3,6 +3,7 @@ use std::{fs, hint::black_box, time::Instant};
 
 mod solvers_2024;
 mod solvers_2025;
+mod solvers_2026;
 mod util;
 
 fn read_input(year: &str, day: &str) -> String {
@@ -69,6 +70,21 @@ fn get_function_and_data(year: usize, day: usize) -> ((SolverType, SolverType), 
             12 => (solvers_2025::day12::part1, solvers_2025::day12::part2),
             _ => todo!(),
         },
+        2026 => match day {
+            1 => (solvers_2026::day01::part1, solvers_2026::day01::part2),
+            // 2 => (solvers_2026::day02::part1, solvers_2026::day02::part2),
+            // 3 => (solvers_2026::day03::part1, solvers_2026::day03::part2),
+            // 4 => (solvers_2026::day04::part1, solvers_2026::day04::part2),
+            // 5 => (solvers_2026::day05::part1, solvers_2026::day05::part2),
+            // 6 => (solvers_2026::day06::part1, solvers_2026::day06::part2),
+            // 7 => (solvers_2026::day07::part1, solvers_2026::day07::part2),
+            // 8 => (solvers_2026::day08::part1, solvers_2026::day08::part2),
+            // 9 => (solvers_2026::day09::part1, solvers_2026::day09::part2),
+            // 10 => (solvers_2026::day10::part1, solvers_2026::day10::part2),
+            // 11 => (solvers_2026::day11::part1, solvers_2026::day11::part2),
+            // 12 => (solvers_2026::day12::part1, solvers_2026::day12::part2),
+            _ => todo!(),
+        }
         _ => {
             todo!();
         }
