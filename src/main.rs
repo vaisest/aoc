@@ -84,7 +84,7 @@ fn get_function_and_data(year: usize, day: usize) -> ((SolverType, SolverType), 
             // 11 => (solvers_2026::day11::part1, solvers_2026::day11::part2),
             // 12 => (solvers_2026::day12::part1, solvers_2026::day12::part2),
             _ => todo!(),
-        }
+        },
         _ => {
             todo!();
         }

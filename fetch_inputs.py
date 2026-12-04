@@ -49,3 +49,7 @@ for day in range(1, 25 + 1):
 for day in range(1, 12 + 1):
     if not fetch(2025, day):
         break
+
+for day in range(1, 12 + 1):
+    if not fetch(2026, day):
+        break
